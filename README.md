@@ -82,6 +82,28 @@ Al finalizar el proyecto esperamos contar con:
 - Una propuesta de medidas preventivas para reducir los riesgos asociados a la exposición al plomo.
 - Una propuesta de integración de inteligencia artificial para facilitar la consulta de recomendaciones y medidas de prevención.
 
+## 📊 Avance de análisis estadístico 
+
+Como primer producto se propone una **ficha interactiva de evidencia**: una pantalla en Streamlit donde una persona interesada pueda revisar cuántos registros se analizaron, las estadísticas descriptivas, las correlaciones entre plomo y pruebas cognitivas, y las diferencias de promedios entre cuartiles de exposición. La idea es comunicar qué muestran los datos y también sus límites, en lugar de presentar una correlación como si fuera una causa.
+
+El código está separado para que cada cálculo pueda entenderse y modificarse de forma independiente:
+
+```text
+app.py                              # Interfaz mínima en Streamlit
+src/
+└── analisis_estadistico/
+    ├── datos.py                    # Carga y validación del CSV
+    ├── descriptivo.py              # Media, mediana, dispersión y rango
+    ├── correlaciones.py            # Correlación de Pearson
+    ├── comparaciones.py            # Resumen por cuartil de plomo
+    ├── graficos.py                 # Histogramas, dispersión y diagramas de caja
+    └── main.py                     # Coordina los cálculos y permite ejecutarlos
+```
+
+La interfaz muestra gráficos primero y deja las tablas exactas como detalle desplegable. Incluye un histograma de plomo, un diagrama de dispersión con la correlación de Pearson y una comparación de puntajes entre cuartiles. Con el entorno del proyecto instalado, se puede revisar el análisis en consola con `python src/analisis.py` o abrir la interfaz con `streamlit run app.py`. Ambos modos consumen el CSV que entrega el pipeline y las mismas funciones estadísticas.
+
+**Alcance actual:** análisis exploratorio de datos de NHANES 2011–2012. Los grupos Q1–Q4 son relativos a esta muestra y no son categorías clínicas. El análisis no ajusta todavía por edad, educación u otros posibles factores, ni incorpora las ponderaciones y el diseño muestral complejo de NHANES; por ello, no se deben presentar sus resultados como estimaciones representativas de toda la población ni como evidencia causal.
+
 
 ## ⚠️ Consideraciones
 
