@@ -6,9 +6,9 @@ import pandas as pd
 PRUEBAS = ["CERAD_INMEDIATO", "CFDCSR", "CFDAST", "CFDDS"]
 NOMBRES = {
     "CERAD_INMEDIATO": "Memoria inmediata (CERAD)",
-    "CFDCSR": "Fluidez verbal",
-    "CFDAST": "Codificación de dígitos",
-    "CFDDS": "Memoria diferida (CERAD)",
+    "CFDCSR": "Memoria diferida (CERAD)",
+    "CFDAST": "Fluidez verbal (animales)",
+    "CFDDS": "Codificación de símbolos (DSST)",
 }
 
 

@@ -57,7 +57,7 @@ tab_distribucion, tab_relacion, tab_grupos = st.tabs(
 
 with tab_distribucion:
     st.subheader("¿Cómo se distribuyen los valores de plomo?")
-    st.pyplot(grafico_distribucion_plomo(datos), use_container_width=True)
+    st.plotly_chart(grafico_distribucion_plomo(datos), key="histograma_plomo")
     st.caption(
     "Cada barra muestra cuántos participantes tienen una concentración "
     "de plomo dentro de ese intervalo. La línea punteada marca la mediana."
@@ -84,7 +84,10 @@ with tab_relacion:
     col_r, col_n = st.columns(2)
     col_r.metric("Correlación de Pearson (r)", f"{r:.3f}" if n >= 2 and r == r else "—")
     col_n.metric("Participantes con ambos datos (n)", n)
-    st.pyplot(grafico_dispersion(datos, prueba, NOMBRES[prueba]), use_container_width=True)
+    st.plotly_chart(
+        grafico_dispersion(datos, prueba, NOMBRES[prueba]),
+        key="dispersion_cognicion",
+    )
     st.caption(
         "Cada punto representa un participante. La línea muestra la tendencia lineal general; "
         "el valor r resume la asociación lineal, no una relación de causa y efecto."
@@ -100,9 +103,9 @@ with tab_grupos:
         format_func=lambda codigo: NOMBRES[codigo],
         key="prueba_grupos",
     )
-    st.pyplot(
+    st.plotly_chart(
         grafico_cuartiles(datos, prueba_grupos, NOMBRES[prueba_grupos]),
-        use_container_width=True,
+        key="diagrama_cuartiles",
     )
     st.caption(
         "Cada caja abarca el 50 % central de los puntajes. "

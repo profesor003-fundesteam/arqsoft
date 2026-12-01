@@ -1,15 +1,9 @@
 """Comparación sencilla de resultados entre cuartiles de plomo."""
 
 import pandas as pd
+from .correlaciones import NOMBRES
 
-
-PUNTAJES = {
-    "CERAD_INMEDIATO": "Memoria inmediata (CERAD)",
-    "CFDCSR": "Fluidez verbal",
-    "CFDAST": "Codificación de dígitos",
-    "CFDDS": "Memoria diferida (CERAD)",
-}
-
+PUNTAJES = NOMBRES
 
 def promedios_por_cuartil(datos: pd.DataFrame) -> pd.DataFrame:
     """Resume el tamaño del grupo y el promedio de las pruebas por cuartil."""
