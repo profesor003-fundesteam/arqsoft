@@ -40,7 +40,7 @@ def grafico_distribucion_plomo(datos: pd.DataFrame):
         label=f"Mediana: {mediana:.2f}",
     )
     eje.set_title("Distribución del plomo en sangre", loc="left", color=COLOR_TEXTO, weight="bold")
-    eje.set_xlabel("Valor registrado (LBXBPB)")
+    eje.set_xlabel("Concentración de plomo en sangre (µg/dL)")
     eje.set_ylabel("Número de participantes")
     eje.legend(frameon=False)
     return figura
@@ -84,7 +84,7 @@ def grafico_dispersion(datos: pd.DataFrame, variable: str, etiqueta: str):
         bbox={"boxstyle": "round,pad=0.45", "facecolor": "white", "edgecolor": "#D9E2EC"},
     )
     eje.set_title(f"Plomo y {etiqueta.lower()}", loc="left", color=COLOR_TEXTO, weight="bold")
-    eje.set_xlabel("Valor registrado de plomo (LBXBPB)")
+    eje.set_xlabel("Concentración de plomo en sangre (µg/dL)")
     eje.set_ylabel(f"Puntaje: {etiqueta}")
     return figura
 
